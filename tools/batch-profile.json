@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "NL-ENERGIE-AMOUNT-001: Exact Euro cents / ct/kWh (0,00 .. 1500,00) with Dutch decimal comma, rejecting grouping dots (1.000) and sub-cent precision (6,995)",
+      "regional": true
+    },
+    "annualKwhField": {
+      "kind": "field",
+      "basis": "NL-ENERGIE-FIELD-KWH-001: Annual consumption accepts Schijven 1-2 integer 0..10000 kWh and retracts on decimals, negatives, or >10000",
+      "regional": true
+    },
+    "epexSpotField": {
+      "kind": "field",
+      "basis": "NL-ENERGIE-FIELD-EPEX-001: EPEX Spot NL average accepts 0,00..80,00 ct/kWh and retracts on invalid precision or out-of-range values",
+      "regional": true
+    },
+    "inkoopNetField": {
+      "kind": "field",
+      "basis": "NL-ENERGIE-FIELD-INKOOP-001: Supplier Inkoopvergoeding accepts 0,00..25,00 ct/kWh excl. BTW and retracts on invalid values",
+      "regional": true
+    },
+    "fixedUnitGrossField": {
+      "kind": "field",
+      "basis": "NL-ENERGIE-FIELD-FIXED-001: Fixed gross unit price incl. Energiebelasting & BTW accepts 0,00..120,00 ct/kWh and retracts on invalid values",
+      "regional": true
+    },
+    "epexBreakEvenCrossover": {
+      "kind": "boundary",
+      "basis": "NL-ENERGIE-BOUNDARY-BREAKEVEN-850: At 2,500 kWh exact tie inputs, annualSavingsCents crosses 0 cents at EPEX 8,50 ct/kWh",
+      "regional": true
+    },
+    "verminderingTaxCreditCrossover": {
+      "kind": "boundary",
+      "basis": "NL-ENERGIE-BOUNDARY-VERMINDERING-5675: Net energy tax crosses from credit (-1 cent) to payable (+10 cents) between 5,674 and 5,675 kWh",
+      "regional": true
+    },
+    "loadProfileSpotOnlyShift": {
+      "kind": "boundary",
+      "basis": "NL-ENERGIE-BOUNDARY-SHIFT-PROFILE: Switching loadProfile standard -> ev -> smartHpEv reduces effectiveSpotNetMct by 0% / 15% / 25% without altering inkoop or Energiebelasting",
+      "regional": true
+    }
+  }
+}

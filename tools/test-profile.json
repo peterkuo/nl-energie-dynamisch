@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "荷蘭 2026 動態小時電價合約（EPEX Spot NL + 供應商採購費 + Belastingdienst 能源稅 €0,09161/kWh + 21% BTW + 電網費 − €628,96 減免稅額）與固定合約比較之桌機雙欄一屏、手機觸控與 A4 列印",
+      "reason": "一般全裝置試算工具，支援桌機鍵鼠、手機直橫向觸控與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "dynamic-vs-fixed-nl-2026",
+      "name": "比較荷蘭 2026 動態電價（含負載移轉、Belastingdienst 能源稅與 €628,96 減免）與固定合約之年費、月費與 EPEX 損益平衡點",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [360, 740],
+            "sample": [390, 844],
+            "max": [1024, 1366]
+          },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 56px，首屏即見年度／月度差額、勝出方案、淨能源稅與 EPEX 損益平衡電價，可一鍵切換 4 種荷蘭家庭與 EV／熱泵情境",
+          "fallback": "保留完整數值輸入、加減步進與純文字複製區",
+          "reason": "荷蘭住戶於手機快速核對動態電價與固定合約方案"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [740, 360],
+            "sample": [844, 390],
+            "max": [1366, 1024]
+          },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [640, 480],
+            "sample": [1280, 800],
+            "max": [1920, 1080]
+          },
+          "dpr": [1],
+          "minimum": "1280×800 左輸入右結果雙欄一屏收盡，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器比對 2026 荷蘭電費帳單與列印留存"
+        }
+      ]
+    }
+  ]
+}

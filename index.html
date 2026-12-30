@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="nl" data-region="NL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Dynamisch vs. Vast Energiecontract Calculator (NL 2026): EPEX Spot NL, officiële Belastingdienst energiebelasting (€ 0,09161/kWh excl. btw), vermindering energiebelasting (€ 628,96), 21% btw, netbeheerkosten en slim laden 100% lokaal vergelijken.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dynamisch vs. Vast Energiecontract Calculator (NL 2026)">
+  <meta property="og:description" content="Loont een dynamisch stroomcontract (EPEX Spot NL) in 2026? Exacte vergelijking met Belastingdienst energiebelasting, € 628,96 heffingskorting, netbeheerkosten &amp; EV/warmtepomp lastverschuiving.">
+  <title>Dynamisch Energiecontract</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="NL">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          <strong id="appTitle" data-text="appTitle">Dynamisch Energiecontract</strong>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">NL · 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Ongedaan maken" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Opnieuw uitvoeren" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hulp &amp; instellingen" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Belastingtarieven 2026 (geldig vanaf 01-01-2026: energiebelasting € 0,09161/kWh excl. btw, vermindering € 628,96 incl. btw). Controleer vanaf 2027 de actuele tarieven op belastingdienst.nl.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Opgeslagen instellingen hadden een nieuwer of onleesbaar formaat. Veilige standaardwaarden zijn actief.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Opgeslagen gegevens wissen</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Onverwachte fout. Reset de invoer of laad de pagina opnieuw.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Herstellen</button>
+    </div>
+
+    <div class="workbench-grid">
+      <div class="results-col">
+        <section class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span class="label" data-text="heroLabel">Jaarlijkse besparing (Dynamisch vs. Vast)</span>
+            <span id="statusPill" class="status-pill" data-status="ok">Dynamisch voordeliger · +€ 144,83/jr</span>
+          </div>
+
+          <div class="hero-metric">
+            <output id="annualSavingsOut" dir="ltr">+€ 144,83 / jaar</output>
+            <span id="monthlySavingsOut" class="sub-metric num" dir="ltr">+€ 12,07 / mnd</span>
+          </div>
+
+          <div class="compare-bars" aria-hidden="true">
+            <div class="bar-row">
+              <span class="bar-label" data-text="barDynLabel">Dynamisch / jaar</span>
+              <div class="bar-track"><span id="barDynFill" class="bar-fill bar-dyn" style="width:80%"></span></div>
+              <strong id="barDynVal" class="bar-val num accent-text" dir="ltr">€ 582,13</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barFixedLabel">Vast / jaar</span>
+              <div class="bar-track"><span id="barFixedFill" class="bar-fill bar-fixed" style="width:100%"></span></div>
+              <strong id="barFixedVal" class="bar-val num" dir="ltr">€ 726,96</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barSpotLabel">EPEX-spotdeel</span>
+              <div class="bar-track"><span id="barSpotFill" class="bar-fill bar-spot" style="width:40%"></span></div>
+              <strong id="barSpotVal" class="bar-val num" dir="ltr">€ 287,98</strong>
+            </div>
+          </div>
+
+          <div class="hero-foot-grid">
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiDynUnitLabel">Dynamisch Ø incl. btw</span>
+              <strong id="dynUnitGrossOut" class="num" dir="ltr">23,18 ct/kWh</strong>
+              <small id="dynMonthlySub" class="cell-sub num" dir="ltr">€ 48,51/mnd netto (incl. korting)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiBreakEvenLabel">EPEX Break-Even (excl. btw)</span>
+              <strong id="breakEvenEpexOut" class="num" dir="ltr">12,77 ct/kWh</strong>
+              <small id="breakEvenSub" class="cell-sub num" dir="ltr">15,46 ct/kWh incl. 21% btw</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiNetTaxLabel">Netto Energiebelasting</span>
+              <strong id="netTaxOut" class="num" dir="ltr">−€ 318,59 / jaar</strong>
+              <small id="netTaxSub" class="cell-sub num" dir="ltr">€ 310,37 bel. − € 628,96 korting</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiShiftGainLabel">Voordeel lastverschuiving</span>
+              <strong id="shiftGainOut" class="num" dir="ltr">€ 0,00 / jaar</strong>
+              <small id="shiftGainSub" class="cell-sub num">Standaardprofiel (0 %)</small>
+            </div>
+          </div>
+
+          <p id="insightBanner" class="insight-banner"></p>
+        </section>
+
+        <section class="card actions-card">
+          <p class="statutory-bar" data-text="formulaRuleBar">Exacte eurocent-rekenkern (BigInt HALF_UP) · Belastingdienst 2026: 9,161 ct excl. btw · Vermindering −€ 628,96 · 21% btw</p>
+          <div class="trace-meta" dir="ltr">
+            <span data-text="traceLabel">Actieve regelset:</span>
+            <code id="traceRuleVal">nl-energie-2026 · 2026-12-30</code>
+          </div>
+
+          <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-text="shareIncludeScenarioLabel">Mijn verbruik, tarieven &amp; #-link meedelen</span>
+          </button>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+              <span data-text="shareResultBtn">Delen</span>
+            </button>
+            <button id="copySummary" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copySummary">Kopiëren</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+            <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Afdrukken</button>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Herstellen</button>
+          </div>
+
+          <div id="copyFallbackBox" class="copy-fallback" hidden>
+            <div class="copy-fallback-head">
+              <label for="copyFallbackArea" data-text="copyManualHint">Selecteer en kopieer het overzicht:</label>
+              <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Sluiten</button>
+            </div>
+            <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+          </div>
+
+          <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+      </div>
+
+      <div class="controls-col">
+        <section class="card controls-card">
+          <div class="field preset-field">
+            <span class="label" data-text="presetLabel">Huishoudscenario’s (NL 2026 · Schijven 1–2)</span>
+            <div class="preset-grid" role="group">
+              <button id="presetApt1600Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetApt1600">App. · 1.600</button>
+              <button id="presetHome2800Btn" type="button" class="preset-btn" aria-pressed="true" data-text="presetHome2800">Gezin · 2.800</button>
+              <button id="presetEv6000Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetEv6000">EV · 6.000</button>
+              <button id="presetHpEv9000Btn" type="button" class="preset-btn" aria-pressed="false" data-text="presetHpEv9000">WP+EV · 9.000</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="loadProfileLabel">Lastverschuiving (alleen op kale EPEX Spot NL)</span>
+            <div class="seg-row-3" role="group">
+              <button type="button" class="seg-btn" data-load-profile="standard" aria-pressed="true" data-text="profileStandard">Standaard · 0 %</button>
+              <button type="button" class="seg-btn" data-load-profile="ev" aria-pressed="false" data-text="profileEv">EV Laden · −15 %</button>
+              <button type="button" class="seg-btn" data-load-profile="smartHpEv" aria-pressed="false" data-text="profileSmartHpEv">WP + EV · −25 %</button>
+            </div>
+          </div>
+
+          <div class="statutory-box">
+            <strong data-text="statutoryBoxTitle">Belastingdienst 2026: 9,161 ct/kWh excl. btw (11,08 ct incl. btw) · Korting −€ 628,96/jr</strong>
+            <small data-text="statutoryBoxDetail">Schijven 1–2 (0–10.000 kWh) + 21% btw · Vermindering energiebelasting (€ 519,80 excl. / € 628,96 incl. btw) en netbeheerkosten gelden identiek voor dynamisch én vast.</small>
+          </div>
+
+          <div class="num-grid">
+            <div class="field">
+              <label for="annualKwhInput" class="label" data-text="annualKwhLabel">Jaarverbruik (kWh/jaar)</label>
+              <div class="stepper">
+                <button id="kwhDown" type="button" aria-label="-500 kWh">−500</button>
+                <input size="1" id="annualKwhInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="10000" value="2800" dir="ltr">
+                <button id="kwhUp" type="button" aria-label="+500 kWh">+500</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="epexSpotInput" class="label" data-text="epexSpotLabel">EPEX Spot NL excl. btw (ct/kWh)</label>
+              <div class="stepper">
+                <button id="epexDown" type="button" aria-label="-0.50 ct" data-text="stepHalfDown">−0,5</button>
+                <input size="1" id="epexSpotInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="80,00" value="8,50" dir="ltr">
+                <button id="epexUp" type="button" aria-label="+0.50 ct" data-text="stepHalfUp">+0,5</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="num-grid">
+            <div class="field">
+              <label for="inkoopNetInput" class="label" data-text="inkoopNetLabel">Inkoopvergoeding excl. btw (ct)</label>
+              <div class="stepper">
+                <button id="inkoopDown" type="button" aria-label="-0.25 ct" data-text="stepQuarterDown">−0,25</button>
+                <input size="1" id="inkoopNetInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="25,00" value="1,50" dir="ltr">
+                <button id="inkoopUp" type="button" aria-label="+0.25 ct" data-text="stepQuarterUp">+0,25</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="dynBaseInput" class="label" data-text="dynBaseLabel">Dynamisch vastrecht (€/mnd)</label>
+              <div class="stepper">
+                <button id="dynBaseDown" type="button" aria-label="-1 €">−1</button>
+                <input size="1" id="dynBaseInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="100,00" value="6,99" dir="ltr">
+                <button id="dynBaseUp" type="button" aria-label="+1 €">+1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="num-grid">
+            <div class="field">
+              <label for="fixedUnitInput" class="label" data-text="fixedUnitLabel">Vast tarief incl. bel. &amp; btw (ct)</label>
+              <div class="stepper">
+                <button id="fixedUnitDown" type="button" aria-label="-0.50 ct" data-text="stepHalfDown">−0,5</button>
+                <input size="1" id="fixedUnitInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="120,00" value="27,50" dir="ltr">
+                <button id="fixedUnitUp" type="button" aria-label="+0.50 ct" data-text="stepHalfUp">+0,5</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fixedBaseInput" class="label" data-text="fixedBaseLabel">Vaste leveringskosten (€/mnd)</label>
+              <div class="stepper">
+                <button id="fixedBaseDown" type="button" aria-label="-1 €">−1</button>
+                <input size="1" id="fixedBaseInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="100,00" value="8,99" dir="ltr">
+                <button id="fixedBaseUp" type="button" aria-label="+1 €">+1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="netbeheer-row">
+            <div class="field">
+              <label for="netbeheerInput" class="label" data-text="netbeheerLabel">Netbeheerkosten 2026 incl. btw (€/jaar · 3×25A, gelijk voor beide)</label>
+              <div class="stepper">
+                <button id="netbeheerDown" type="button" aria-label="-10 €">−10</button>
+                <input size="1" id="netbeheerInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="1500,00" value="478,04" dir="ltr">
+                <button id="netbeheerUp" type="button" aria-label="+10 €">+10</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Hulp &amp; instellingen</h2>
+      <button id="close" aria-label="Sluiten">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Taal</label>
+      <select id="language" aria-label="Taal"></select>
+    </div>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">App-link delen</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Officiële 2026 Belastingdienst-tarieven &amp; ACM netbeheer</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">Toepassingsgebied &amp; lastverschuiving</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Juridische kennisgeving &amp; privacy</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Controleren op updates en installeren</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="nl-energie-dynamisch.html">
+      <span data-text="download">Offline HTML downloaden</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Versiegeschiedenis</summary>
+      <div class="current-version"><span data-text="pastCurrent">Huidige versie</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Alle versies tonen</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Meer apps van TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=nl-energie-dynamisch&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Ongedaan maken</button>
+  </div>
+</body>
+</html>

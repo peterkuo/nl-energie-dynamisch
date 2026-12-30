@@ -1,0 +1,852 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "nl-energie-dynamisch",
+  "cases": [
+    {
+      "id": "NL-ENERGIE-01-DEFAULT-HOME-2800KWH-STANDARD",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "Belastingdienst-Energiebelasting-2026-0.09161",
+        "Belastingdienst-Vermindering-2026-628.96",
+        "ACM-Liander-3x25A-2026-478.04"
+      ],
+      "input": {
+        "annualKwh": "2800",
+        "loadProfile": "standard",
+        "epexSpotCt": "8,50",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "6,99",
+        "fixedUnitGrossCt": "27,50",
+        "fixedBaseMonthlyEur": "8,99",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "spotFactorPct": 100,
+        "shiftDiscountPct": 0,
+        "effectiveSpotNetMct": 8500,
+        "dynUnitNetMct": 19161,
+        "dynUnitGrossCct": "2318",
+        "dynSpotAnnualGrossCents": "28798",
+        "dynInkoopAnnualGrossCents": "5082",
+        "energyTaxAnnualGrossCents": "31037",
+        "netEnergyTaxGrossCents": "-31859",
+        "dynEnergyAnnualCents": "64917",
+        "dynBaseAnnualCents": "8388",
+        "dynTotalAnnualCents": "58213",
+        "dynTotalMonthlyCents": "4851",
+        "shiftSavingsAnnualCents": "0",
+        "fixedEnergyAnnualCents": "77000",
+        "fixedBaseAnnualCents": "10788",
+        "fixedTotalAnnualCents": "72696",
+        "fixedTotalMonthlyCents": "6058",
+        "annualSavingsCents": "14483",
+        "monthlySavingsCents": "1207",
+        "winnerCode": 1,
+        "breakEvenPossible": true,
+        "breakEvenEpexNetCct": "1277",
+        "breakEvenEpexGrossCct": "1546"
+      },
+      "derivation": [
+        "2026 Belastingdienst Energiebelasting Schijven 1-2 (0-10,000 kWh) = 9.161 ct/kWh excl. BTW (11.08481 ct/kWh incl. 21% BTW); Vermindering = 628.96 EUR/yr incl. 21% BTW",
+        "Dynamic net unit = 8.500 (EPEX) + 1.500 (inkoop) + 9.161 (energiebelasting) = 19.161 ct/kWh -> gross x1.21 = 23.18481 -> 23.18 ct/kWh",
+        "Dynamic total = 649.17 (energy) + 83.88 (base) + 478.04 (Liander 3x25A) - 628.96 (vermindering) = 582.13 EUR/yr (48.51 EUR/mo)",
+        "Fixed total = 770.00 + 107.88 + 478.04 - 628.96 = 726.96 EUR/yr (60.58 EUR/mo) -> Dynamic saves +144.83 EUR/yr (+12.07 EUR/mo); break-even EPEX = 12.77 ct net (15.46 ct gross, single HALF_UP)"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-02-APT-1600KWH-FIXED-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "Belastingdienst-Energiebelasting-2026-0.09161",
+        "Belastingdienst-Vermindering-2026-628.96"
+      ],
+      "input": {
+        "annualKwh": "1600",
+        "loadProfile": "standard",
+        "epexSpotCt": "10,50",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "8,99",
+        "fixedUnitGrossCt": "24,50",
+        "fixedBaseMonthlyEur": "5,99",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "dynUnitNetMct": 21161,
+        "dynUnitGrossCct": "2560",
+        "dynEnergyAnnualCents": "40968",
+        "dynTotalAnnualCents": "36664",
+        "dynTotalMonthlyCents": "3055",
+        "netEnergyTaxGrossCents": "-45160",
+        "fixedEnergyAnnualCents": "39200",
+        "fixedTotalAnnualCents": "31296",
+        "fixedTotalMonthlyCents": "2608",
+        "annualSavingsCents": "-5368",
+        "monthlySavingsCents": "-447",
+        "winnerCode": -1,
+        "breakEvenPossible": true,
+        "breakEvenEpexNetCct": "773",
+        "breakEvenEpexGrossCct": "935"
+      },
+      "derivation": [
+        "At 1,600 kWh with higher EPEX (10.50 ct) and higher dynamic base fee (8.99 vs 5.99 EUR/mo), Fixed wins by 53.68 EUR/yr (4.47 EUR/mo)"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-03-EV-6000KWH-SHIFT-15PCT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "Belastingdienst-Energiebelasting-2026-0.09161",
+        "Belastingdienst-Vermindering-2026-628.96"
+      ],
+      "input": {
+        "annualKwh": "6000",
+        "loadProfile": "ev",
+        "epexSpotCt": "8,50",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "6,99",
+        "fixedUnitGrossCt": "27,00",
+        "fixedBaseMonthlyEur": "8,99",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "spotFactorPct": 85,
+        "shiftDiscountPct": 15,
+        "effectiveSpotNetMct": 7225,
+        "dynUnitNetMct": 17886,
+        "dynUnitGrossCct": "2164",
+        "dynEnergyAnnualCents": "129852",
+        "shiftSavingsAnnualCents": "9257",
+        "energyTaxAnnualGrossCents": "66509",
+        "netEnergyTaxGrossCents": "3613",
+        "dynTotalAnnualCents": "123148",
+        "fixedTotalAnnualCents": "157696",
+        "annualSavingsCents": "34548",
+        "monthlySavingsCents": "2879",
+        "winnerCode": 1,
+        "breakEvenEpexNetCct": "1410",
+        "breakEvenEpexGrossCct": "1706"
+      },
+      "derivation": [
+        "EV -15% applies strictly to EPEX spot (8.500 * 0.85 = 7.225 ct/kWh), never to 1.500 ct inkoop or 9.161 ct energiebelasting",
+        "At 6,000 kWh, Energiebelasting (665.09 EUR) exceeds Vermindering (628.96 EUR) -> net energy tax = +36.13 EUR/yr; Dynamic saves +345.48 EUR/yr"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-04-HP-EV-9000KWH-SHIFT-25PCT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "Belastingdienst-Energiebelasting-2026-0.09161",
+        "Belastingdienst-Vermindering-2026-628.96"
+      ],
+      "input": {
+        "annualKwh": "9000",
+        "loadProfile": "smartHpEv",
+        "epexSpotCt": "8,50",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "6,99",
+        "fixedUnitGrossCt": "27,00",
+        "fixedBaseMonthlyEur": "8,99",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "spotFactorPct": 75,
+        "shiftDiscountPct": 25,
+        "effectiveSpotNetMct": 6375,
+        "dynUnitNetMct": 17036,
+        "dynUnitGrossCct": "2061",
+        "dynEnergyAnnualCents": "185522",
+        "shiftSavingsAnnualCents": "23141",
+        "netEnergyTaxGrossCents": "36867",
+        "dynTotalAnnualCents": "178818",
+        "fixedTotalAnnualCents": "238696",
+        "annualSavingsCents": "59878",
+        "monthlySavingsCents": "4990",
+        "winnerCode": 1,
+        "breakEvenEpexNetCct": "1583",
+        "breakEvenEpexGrossCct": "1916"
+      },
+      "derivation": [
+        "WP+EV -25% reduces EPEX spot from 8.500 to 6.375 ct/kWh while 10.661 ct/kWh non-spot stays fixed -> shifting gain 231.41 EUR/yr, total savings +598.78 EUR/yr"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-05-ZERO-KWH-NET-REFUND",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "Belastingdienst-Vermindering-2026-628.96",
+        "nl-energie-dynamisch/zero-kwh-div-guard"
+      ],
+      "input": {
+        "annualKwh": "0",
+        "loadProfile": "standard",
+        "epexSpotCt": "8,50",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "6,99",
+        "fixedUnitGrossCt": "27,50",
+        "fixedBaseMonthlyEur": "8,99",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "dynEnergyAnnualCents": "0",
+        "energyTaxAnnualGrossCents": "0",
+        "netEnergyTaxGrossCents": "-62896",
+        "dynTotalAnnualCents": "-6704",
+        "dynTotalMonthlyCents": "-559",
+        "fixedEnergyAnnualCents": "0",
+        "fixedTotalAnnualCents": "-4304",
+        "fixedTotalMonthlyCents": "-359",
+        "annualSavingsCents": "2400",
+        "monthlySavingsCents": "200",
+        "winnerCode": 1,
+        "breakEvenPossible": false,
+        "breakEvenEpexNetCct": "0",
+        "breakEvenEpexGrossCct": "0"
+      },
+      "derivation": [
+        "At 0 kWh, fixed fees (83.88 base + 478.04 netbeheer = 561.92 EUR) minus 628.96 EUR Vermindering yields -67.04 EUR/yr net refund (Dynamic) vs -43.04 EUR/yr (Fixed); break-even division by zero guarded"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-06-ZERO-EPEX-SPOT-FLOOR",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "Belastingdienst-Energiebelasting-2026-0.09161"
+      ],
+      "input": {
+        "annualKwh": "2800",
+        "loadProfile": "standard",
+        "epexSpotCt": "0,00",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "6,99",
+        "fixedUnitGrossCt": "27,50",
+        "fixedBaseMonthlyEur": "8,99",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "effectiveSpotNetMct": 0,
+        "dynUnitNetMct": 10661,
+        "dynUnitGrossCct": "1290",
+        "dynSpotAnnualGrossCents": "0",
+        "dynInkoopAnnualGrossCents": "5082",
+        "energyTaxAnnualGrossCents": "31037",
+        "dynEnergyAnnualCents": "36119",
+        "dynTotalAnnualCents": "29415",
+        "annualSavingsCents": "43281",
+        "winnerCode": 1
+      },
+      "derivation": [
+        "At 0.00 ct/kWh EPEX Spot, Energiebelasting (9.161 ct) + inkoop (1.500 ct) + 21% BTW = 12.90 ct/kWh gross floor"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-07-HIGH-EPEX-SPIKE-24CT-FIXED-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "Belastingdienst-Energiebelasting-2026-0.09161"
+      ],
+      "input": {
+        "annualKwh": "2800",
+        "loadProfile": "standard",
+        "epexSpotCt": "24,00",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "6,99",
+        "fixedUnitGrossCt": "27,50",
+        "fixedBaseMonthlyEur": "8,99",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "dynUnitNetMct": 34661,
+        "dynUnitGrossCct": "4194",
+        "dynEnergyAnnualCents": "117431",
+        "dynTotalAnnualCents": "110727",
+        "fixedTotalAnnualCents": "72696",
+        "annualSavingsCents": "-38031",
+        "monthlySavingsCents": "-3169",
+        "winnerCode": -1
+      },
+      "derivation": [
+        "EPEX spike to 24.00 ct/kWh net pushes gross dynamic price to 41.94 ct/kWh -> Fixed contract saves 380.31 EUR/yr"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-08-EXACT-TIE-ZERO-SAVINGS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "nl-energie-dynamisch/exact-tie-check"
+      ],
+      "input": {
+        "annualKwh": "2500",
+        "loadProfile": "standard",
+        "epexSpotCt": "8,50",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "7,00",
+        "fixedUnitGrossCt": "23,18",
+        "fixedBaseMonthlyEur": "7,01",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "dynEnergyAnnualCents": "57962",
+        "dynBaseAnnualCents": "8400",
+        "dynTotalAnnualCents": "51270",
+        "fixedEnergyAnnualCents": "57950",
+        "fixedBaseAnnualCents": "8412",
+        "fixedTotalAnnualCents": "51270",
+        "annualSavingsCents": "0",
+        "monthlySavingsCents": "0",
+        "winnerCode": 0,
+        "breakEvenEpexNetCct": "850",
+        "breakEvenEpexGrossCct": "1028"
+      },
+      "derivation": [
+        "Dynamic total = 57962 + 8400 + 47804 - 62896 = 51270 cents; Fixed total = 57950 + 8412 + 47804 - 62896 = 51270 cents -> exact 0.00 EUR tie (winnerCode = 0)"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-09-SHIFTING-ONLY-AFFECTS-SPOT-NOT-INKOOP",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "Belastingdienst-Energiebelasting-2026-0.09161"
+      ],
+      "input": {
+        "annualKwh": "6000",
+        "loadProfile": "smartHpEv",
+        "epexSpotCt": "0,00",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "6,99",
+        "fixedUnitGrossCt": "27,00",
+        "fixedBaseMonthlyEur": "8,99",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "effectiveSpotNetMct": 0,
+        "dynUnitNetMct": 10661,
+        "dynInkoopAnnualGrossCents": "10890",
+        "energyTaxAnnualGrossCents": "66509",
+        "dynEnergyAnnualCents": "77399",
+        "shiftSavingsAnnualCents": "0"
+      },
+      "derivation": [
+        "At 0.00 ct/kWh EPEX Spot, -25% WP+EV shifting saves 0.00 EUR because supplier inkoopvergoeding and Energiebelasting are non-shiftable"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-10-TAX-CREDIT-CROSSOVER-5674-VS-5675KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "Belastingdienst-Energiebelasting-2026-0.09161",
+        "Belastingdienst-Vermindering-2026-628.96"
+      ],
+      "input": {
+        "annualKwh": "5674",
+        "loadProfile": "standard",
+        "epexSpotCt": "8,50",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "6,99",
+        "fixedUnitGrossCt": "27,50",
+        "fixedBaseMonthlyEur": "8,99",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "energyTaxAnnualGrossCents": "62895",
+        "netEnergyTaxGrossCents": "-1",
+        "dynTotalAnnualCents": "124847",
+        "fixedTotalAnnualCents": "151731",
+        "annualSavingsCents": "26884",
+        "winnerCode": 1
+      },
+      "derivation": [
+        "5,674 * 9161 * 121 / 100000 = 62895.21 -> 62895 cents minus 62896 Vermindering = -1 cent (last kWh where Vermindering still exceeds Energiebelasting)"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-11-STEDIN-VS-LIANDER-NETBEHEER-INVARIANCE",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "ACM-Stedin-3x25A-2026-476.76"
+      ],
+      "input": {
+        "annualKwh": "2800",
+        "loadProfile": "standard",
+        "epexSpotCt": "8,50",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "6,99",
+        "fixedUnitGrossCt": "27,50",
+        "fixedBaseMonthlyEur": "8,99",
+        "netbeheerAnnualEur": "476,76"
+      },
+      "expected": {
+        "dynTotalAnnualCents": "58085",
+        "fixedTotalAnnualCents": "72568",
+        "annualSavingsCents": "14483",
+        "breakEvenEpexNetCct": "1277",
+        "winnerCode": 1
+      },
+      "derivation": [
+        "Switching grid operator from Liander (478.04) to Stedin (476.76) lowers both totals by 1.28 EUR while leaving annualSavingsCents (144.83 EUR) and break-even (12.77 ct) strictly invariant"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-12-MAX-BOUNDARY-10000KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "Belastingdienst-Energiebelasting-2026-Schijf1-Max"
+      ],
+      "input": {
+        "annualKwh": "10000",
+        "loadProfile": "smartHpEv",
+        "epexSpotCt": "8,50",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "6,99",
+        "fixedUnitGrossCt": "27,00",
+        "fixedBaseMonthlyEur": "8,99",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "dynEnergyAnnualCents": "206136",
+        "energyTaxAnnualGrossCents": "110848",
+        "netEnergyTaxGrossCents": "47952",
+        "dynTotalAnnualCents": "199432",
+        "fixedTotalAnnualCents": "265696",
+        "annualSavingsCents": "66264",
+        "winnerCode": 1
+      },
+      "derivation": [
+        "Top of Belastingdienst Schijven 1-2 (10,000 kWh/yr): Dynamic = 1,994.32 EUR vs Fixed = 2,656.96 EUR -> +662.64 EUR/yr savings"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-13-NEGATIVE-BREAKEVEN-EPEX",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "nl-energie-dynamisch/negative-breakeven"
+      ],
+      "input": {
+        "annualKwh": "2000",
+        "loadProfile": "standard",
+        "epexSpotCt": "8,50",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "8,99",
+        "fixedUnitGrossCt": "11,00",
+        "fixedBaseMonthlyEur": "6,99",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "dynTotalAnnualCents": "42066",
+        "fixedTotalAnnualCents": "15296",
+        "annualSavingsCents": "-26770",
+        "winnerCode": -1,
+        "breakEvenPossible": true,
+        "breakEvenEpexNetCct": "-256",
+        "breakEvenEpexGrossCct": "-310"
+      },
+      "derivation": [
+        "Below-tax fixed tariff (11.00 ct gross) requires negative EPEX Spot (-2.56 ct net / -3.10 ct gross) for Dynamic to match"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-14-ZERO-FIXED-TARIFF-GUARD",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "nl-energie-dynamisch/zero-fixed-guard"
+      ],
+      "input": {
+        "annualKwh": "1000",
+        "loadProfile": "standard",
+        "epexSpotCt": "10,00",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "0,00",
+        "fixedUnitGrossCt": "0,00",
+        "fixedBaseMonthlyEur": "0,00",
+        "netbeheerAnnualEur": "0,00"
+      },
+      "expected": {
+        "dynEnergyAnnualCents": "25000",
+        "dynTotalAnnualCents": "-37896",
+        "fixedTotalAnnualCents": "-62896",
+        "annualSavingsCents": "-25000",
+        "winnerCode": -1,
+        "breakEvenEpexNetCct": "-1066",
+        "breakEvenEpexGrossCct": "-1290"
+      },
+      "derivation": [
+        "0.00 ct fixed tariff yields exact -250.00 EUR/yr difference and -10.66 ct/kWh net (-12.90 ct gross) break-even EPEX Spot"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-15-SMALL-SINGLE-1000KWH-EV-SHIFT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "Belastingdienst-Energiebelasting-2026-0.09161"
+      ],
+      "input": {
+        "annualKwh": "1000",
+        "loadProfile": "ev",
+        "epexSpotCt": "12,00",
+        "inkoopNetCt": "1,50",
+        "dynBaseMonthlyEur": "8,99",
+        "fixedUnitGrossCt": "26,00",
+        "fixedBaseMonthlyEur": "5,99",
+        "netbeheerAnnualEur": "478,04"
+      },
+      "expected": {
+        "effectiveSpotNetMct": 10200,
+        "dynUnitNetMct": 20861,
+        "dynUnitGrossCct": "2524",
+        "shiftSavingsAnnualCents": "2178",
+        "dynTotalAnnualCents": "20938",
+        "fixedTotalAnnualCents": "18096",
+        "annualSavingsCents": "-2842",
+        "winnerCode": -1
+      },
+      "derivation": [
+        "At 1,000 kWh, even with -15% EV shift (+21.78 EUR/yr), the +36 EUR/yr higher dynamic base fee keeps Fixed ahead by 28.42 EUR/yr"
+      ]
+    },
+    {
+      "id": "NL-ENERGIE-16-ROUNDING-HALF-UP-CHECK-1234KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nl-energie-2026",
+      "sourceRefs": [
+        "nl-energie-dynamisch/half-up-rounding",
+        "ACM-Enexis-3x25A-2026-475.83"
+      ],
+      "input": {
+        "annualKwh": "1234",
+        "loadProfile": "ev",
+        "epexSpotCt": "8,75",
+        "inkoopNetCt": "1,25",
+        "dynBaseMonthlyEur": "7,50",
+        "fixedUnitGrossCt": "26,25",
+        "fixedBaseMonthlyEur": "8,50",
+        "netbeheerAnnualEur": "475,83"
+      },
+      "expected": {
+        "effectiveSpotNetMct": 7438,
+        "dynUnitNetMct": 17849,
+        "dynUnitGrossCct": "2160",
+        "dynEnergyAnnualCents": "26651",
+        "dynTotalAnnualCents": "20338",
+        "fixedEnergyAnnualCents": "32393",
+        "fixedTotalAnnualCents": "27280",
+        "annualSavingsCents": "6942",
+        "winnerCode": 1
+      },
+      "derivation": [
+        "Verifies exact HALF_UP on .5 midpoints: effectiveSpot = round(8750*85/100 = 7437.5) = 7438; fixedEnergy = round(1234*2625/100 = 32392.5) = 32393 with Enexis 2026 netbeheer 475.83 EUR"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "NL-ENERGIE-AMOUNT-001: Exact Euro cents / ct/kWh (0,00 .. 1500,00) with Dutch decimal comma, rejecting grouping dots (1.000) and sub-cent precision (6,995)",
+      "digits": 2,
+      "decimal": ",",
+      "group": ".",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "150000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1.000",
+        null
+      ],
+      "extra": [
+        [
+          "6,99",
+          699
+        ],
+        [
+          "478,04",
+          47804
+        ],
+        [
+          "1500,00",
+          150000
+        ],
+        [
+          "1500,01",
+          null
+        ],
+        [
+          "6,995",
+          null
+        ],
+        [
+          "1.234,56",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "annualKwhField": {
+        "basis": "NL-ENERGIE-FIELD-KWH-001: Annual consumption accepts Schijven 1-2 integer 0..10000 kWh and retracts on decimals, negatives, or >10000",
+        "field": "annualKwh",
+        "outputId": "dynTotalAnnualCents",
+        "valid": [
+          "2800",
+          58213
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100",
+            null
+          ],
+          [
+            "2800,5",
+            null
+          ],
+          [
+            "10001",
+            null
+          ],
+          [
+            "0",
+            -6704
+          ],
+          [
+            "5674",
+            124847
+          ]
+        ]
+      },
+      "epexSpotField": {
+        "basis": "NL-ENERGIE-FIELD-EPEX-001: EPEX Spot NL average accepts 0,00..80,00 ct/kWh and retracts on invalid precision or out-of-range values",
+        "field": "epexSpotCt",
+        "outputId": "dynTotalAnnualCents",
+        "valid": [
+          "8,50",
+          58213
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1,00",
+            null
+          ],
+          [
+            "8,505",
+            null
+          ],
+          [
+            "80,01",
+            null
+          ],
+          [
+            "0,00",
+            29415
+          ],
+          [
+            "24,00",
+            110727
+          ]
+        ]
+      },
+      "inkoopNetField": {
+        "basis": "NL-ENERGIE-FIELD-INKOOP-001: Supplier Inkoopvergoeding accepts 0,00..25,00 ct/kWh excl. BTW and retracts on invalid values",
+        "field": "inkoopNetCt",
+        "outputId": "dynTotalAnnualCents",
+        "valid": [
+          "1,50",
+          58213
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0,50",
+            null
+          ],
+          [
+            "1,505",
+            null
+          ],
+          [
+            "25,01",
+            null
+          ],
+          [
+            "0,00",
+            53131
+          ],
+          [
+            "3,00",
+            63295
+          ]
+        ]
+      },
+      "fixedUnitGrossField": {
+        "basis": "NL-ENERGIE-FIELD-FIXED-001: Fixed gross unit price incl. Energiebelasting & BTW accepts 0,00..120,00 ct/kWh and retracts on invalid values",
+        "field": "fixedUnitGrossCt",
+        "outputId": "fixedTotalAnnualCents",
+        "valid": [
+          "27,50",
+          72696
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5,00",
+            null
+          ],
+          [
+            "27,505",
+            null
+          ],
+          [
+            "120,01",
+            null
+          ],
+          [
+            "0,00",
+            -4304
+          ],
+          [
+            "24,50",
+            64296
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "epexBreakEvenCrossover": {
+        "basis": "NL-ENERGIE-BOUNDARY-BREAKEVEN-850: At 2,500 kWh exact tie inputs, annualSavingsCents crosses 0 cents at EPEX 8,50 ct/kWh",
+        "field": "epexSpotCt",
+        "outputId": "annualSavingsCents",
+        "before": [
+          {
+            "annualKwh": "2500",
+            "loadProfile": "standard",
+            "inkoopNetCt": "1,50",
+            "dynBaseMonthlyEur": "7,00",
+            "fixedUnitGrossCt": "23,18",
+            "fixedBaseMonthlyEur": "7,01",
+            "netbeheerAnnualEur": "478,04",
+            "epexSpotCt": "8,49"
+          },
+          30
+        ],
+        "at": [
+          {
+            "annualKwh": "2500",
+            "loadProfile": "standard",
+            "inkoopNetCt": "1,50",
+            "dynBaseMonthlyEur": "7,00",
+            "fixedUnitGrossCt": "23,18",
+            "fixedBaseMonthlyEur": "7,01",
+            "netbeheerAnnualEur": "478,04",
+            "epexSpotCt": "8,50"
+          },
+          0
+        ],
+        "after": [
+          {
+            "annualKwh": "2500",
+            "loadProfile": "standard",
+            "inkoopNetCt": "1,50",
+            "dynBaseMonthlyEur": "7,00",
+            "fixedUnitGrossCt": "23,18",
+            "fixedBaseMonthlyEur": "7,01",
+            "netbeheerAnnualEur": "478,04",
+            "epexSpotCt": "8,51"
+          },
+          -30
+        ]
+      },
+      "verminderingTaxCreditCrossover": {
+        "basis": "NL-ENERGIE-BOUNDARY-VERMINDERING-5675: Net energy tax crosses from credit (-1 cent) to payable (+10 cents) between 5,674 and 5,675 kWh",
+        "field": "annualKwh",
+        "outputId": "netEnergyTaxGrossCents",
+        "before": [
+          {
+            "annualKwh": "5673"
+          },
+          -12
+        ],
+        "at": [
+          {
+            "annualKwh": "5674"
+          },
+          -1
+        ],
+        "after": [
+          {
+            "annualKwh": "5675"
+          },
+          10
+        ]
+      },
+      "loadProfileSpotOnlyShift": {
+        "basis": "NL-ENERGIE-BOUNDARY-SHIFT-PROFILE: Switching loadProfile standard -> ev -> smartHpEv reduces effectiveSpotNetMct by 0% / 15% / 25% without altering inkoop or Energiebelasting",
+        "field": "loadProfile",
+        "outputId": "effectiveSpotNetMct",
+        "before": [
+          {
+            "epexSpotCt": "8,50",
+            "loadProfile": "standard"
+          },
+          8500
+        ],
+        "at": [
+          {
+            "epexSpotCt": "8,50",
+            "loadProfile": "ev"
+          },
+          7225
+        ],
+        "after": [
+          {
+            "epexSpotCt": "8,50",
+            "loadProfile": "smartHpEv"
+          },
+          6375
+        ]
+      }
+    }
+  }
+}
