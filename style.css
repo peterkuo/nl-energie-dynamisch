@@ -777,3 +777,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
   .stepper button { display: none !important }
   .stepper { grid-template-columns: minmax(0, 1fr) }
 }
+
+.share-result-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.share-result-bar button { min-height: 44px; padding: .45rem .9rem; }
